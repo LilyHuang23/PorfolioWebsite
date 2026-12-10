@@ -1,5 +1,5 @@
 window.MANIFEST = {
-  "title": "普元能源官網 改版前後對照",
+  "title": "能源官網 改版前後對照",
   "old": "舊版 ae24d7c（2026-01-30）",
   "new": "新版 3e04afb（2026-12-03）",
   "viewports": [
