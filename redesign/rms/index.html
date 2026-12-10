@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改版前後對照</title>
+<style>
+  :root { --brand:#036588; --deep:#0F4880; --bg:#f8fafc; --line:#e2e8ef; --mid:#334155; --light:#64748b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Segoe UI",sans-serif; background:var(--bg); color:#0f172a; }
+  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; }
+  h1 { font-size:18px; margin:0; color:var(--deep); }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  button { font:inherit; font-size:13px; border:1px solid var(--line); background:#fff; color:var(--mid); padding:6px 14px; border-radius:999px; cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .spacer { flex:1; }
+  .back { font-size:13px; color:var(--brand); text-decoration:none; }
+  .back:hover { text-decoration:underline; }
+  main { padding:20px 24px 48px; max-width:1600px; margin:0 auto; }
+  main.mobile { max-width:900px; }
+  .note { margin:0 0 16px; font-size:13px; color:var(--mid); background:#e0f2fe; border-radius:10px; padding:10px 14px; }
+  .note:empty { display:none; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+  .col h2 { font-size:13px; letter-spacing:.15em; text-transform:uppercase; color:var(--brand); margin:0 0 2px; }
+  .col .ver { margin:0 0 12px; font-size:12px; color:var(--light); }
+  figure { margin:0 0 20px; }
+  figcaption { font-size:12px; color:var(--mid); margin:0 0 6px; font-weight:600; }
+  .shot { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .shot img { display:block; width:100%; height:auto; }
+  .empty { padding:60px 20px; text-align:center; color:var(--light); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../../project.html">← 作品集</a>
+  <h1 id="title"></h1>
+  <div class="tabs" id="items"></div>
+  <div class="spacer"></div>
+  <div class="tabs" id="vps"></div>
+</header>
+<main id="main">
+  <p class="note" id="note"></p>
+  <div class="cols">
+    <div class="col"><h2>Before 舊版</h2><p class="ver" id="oldver"></p><div id="old"></div></div>
+    <div class="col"><h2>After 新版</h2><p class="ver" id="newver"></p><div id="new"></div></div>
+  </div>
+</main>
+<script src="manifest.js"></script>
+<script>
+const M = window.MANIFEST;
+const VP_LABEL = { desktop: '桌機 1440', mobile: '手機 390' };
+const [h0, h1] = location.hash.slice(1).split('/');
+const state = { item: h0 || M.items[0].id, vp: h1 || M.viewports[0] };
+document.title = M.title;
+document.getElementById('title').textContent = M.title;
+document.getElementById('oldver').textContent = M.old;
+document.getElementById('newver').textContent = M.new;
+
+function fill(el, shots, side) {
+  el.innerHTML = shots && shots.length
+    ? shots.map(s => `<figure>${s.caption ? `<figcaption>${s.caption}</figcaption>` : ''}<div class="shot"><a href="${s.file}" target="_blank"><img loading="lazy" src="${s.file}" alt=""></a></div></figure>`).join('')
+    : `<div class="shot"><div class="empty">${side === 'old' ? '舊版沒有這個功能' : '新版已移除這個功能'}</div></div>`;
+}
+function render() {
+  const it = M.items.find(x => x.id === state.item) || M.items[0];
+  document.getElementById('main').className = state.vp;
+  document.getElementById('note').textContent = it.note || '';
+  fill(document.getElementById('old'), it.old[state.vp], 'old');
+  fill(document.getElementById('new'), it.new[state.vp], 'new');
+  for (const b of document.querySelectorAll('header button'))
+    b.setAttribute('aria-pressed', b.dataset.v === it.id || b.dataset.v === state.vp);
+  location.hash = it.id + '/' + state.vp;
+}
+function tabs(id, list, key) {
+  const box = document.getElementById(id);
+  for (const [v, label] of list) {
+    const b = document.createElement('button');
+    b.dataset.v = v; b.textContent = label;
+    b.onclick = () => { state[key] = v; render(); window.scrollTo(0, 0); };
+    box.appendChild(b);
+  }
+}
+tabs('items', M.items.map(i => [i.id, i.label]), 'item');
+if (M.viewports.length > 1) tabs('vps', M.viewports.map(v => [v, VP_LABEL[v] || v]), 'vp');
+render();
+</script>
+</body>
+</html>

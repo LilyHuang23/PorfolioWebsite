@@ -82,6 +82,11 @@ const translations = {
         'project.p5.desc': '套用模板打造的裁縫主題部落格網站。',
         'project.p6.title': 'Wix 個人網站',
         'project.p6.desc': '使用 Wix 架設的個人網站作品。',
+        'project.p7.title': '普元能源官網改版',
+        'project.p7.desc': '企業官網改版，重整產品與技術頁架構並新增最新消息功能，提供桌機與手機版改版前後對照。',
+        'project.p8.title': 'MeterHome RMS 後台改版',
+        'project.p8.desc': '裝置遠端管理後台改版，裝置詳情拆分為分頁並新增帳號管理、權限、操作紀錄與深色模式。',
+        'project.viewCompare': '查看改版對照',
 
         'footer.text': '© 2026 Lily Huang. All rights reserved.',
     },
@@ -134,6 +139,11 @@ const translations = {
         'project.p5.desc': 'A sewing-themed blog site built from a template.',
         'project.p6.title': 'Wix Personal Website',
         'project.p6.desc': 'A personal website built on the Wix platform.',
+        'project.p7.title': 'Corporate Website Redesign',
+        'project.p7.desc': 'Redesign of an energy company website: restructured the product and technology pages and added a news section, with before/after comparisons for desktop and mobile.',
+        'project.p8.title': 'MeterHome RMS Dashboard Redesign',
+        'project.p8.desc': 'Redesign of a remote device management dashboard: split device details into tabs and added account management, authorization, operating logs, and dark mode.',
+        'project.viewCompare': 'View Before / After',
 
         'footer.text': '© 2026 Lily Huang. All rights reserved.',
     },
