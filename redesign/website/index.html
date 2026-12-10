@@ -27,6 +27,18 @@
   figcaption { font-size:12px; color:var(--mid); margin:0 0 6px; font-weight:600; }
   .shot { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.05); }
   .shot img { display:block; width:100%; height:auto; }
+  .tbl { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .tbl table { width:100%; border-collapse:collapse; font-size:14px; }
+  .tbl th, .tbl td { padding:12px 16px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tbl tr:last-child td { border-bottom:none; }
+  .tbl th { background:#f1f5f9; color:var(--mid); font-size:12px; letter-spacing:.05em; }
+  .tbl td:first-child { color:var(--mid); width:34%; }
+  .tbl td:nth-child(2) { color:var(--light); }
+  .tbl td:nth-child(3) { color:var(--deep); font-weight:600; }
+  .tbl-wrap { display:none; }
+  main.has-table .cols { display:none; }
+  main.has-table .tbl-wrap { display:block; }
+  main.has-table { max-width:1100px; }
   .empty { padding:60px 20px; text-align:center; color:var(--light); font-size:14px; }
 </style>
 </head>
@@ -44,6 +56,7 @@
     <div class="col"><h2>Before 舊版</h2><p class="ver" id="oldver"></p><div id="old"></div></div>
     <div class="col"><h2>After 新版</h2><p class="ver" id="newver"></p><div id="new"></div></div>
   </div>
+  <div class="tbl-wrap"><div class="tbl" id="tbl"></div></div>
 </main>
 <script src="manifest.js"></script>
 <script>
@@ -63,10 +76,16 @@ function fill(el, shots, side) {
 }
 function render() {
   const it = M.items.find(x => x.id === state.item) || M.items[0];
-  document.getElementById('main').className = state.vp;
+  document.getElementById('main').className = state.vp + (it.table ? ' has-table' : '');
+  const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  document.getElementById('tbl').innerHTML = it.table
+    ? `<table><thead><tr>${it.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${it.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+    : '';
   document.getElementById('note').textContent = it.note || '';
-  fill(document.getElementById('old'), it.old[state.vp], 'old');
-  fill(document.getElementById('new'), it.new[state.vp], 'new');
+  if (!it.table) {
+    fill(document.getElementById('old'), it.old[state.vp], 'old');
+    fill(document.getElementById('new'), it.new[state.vp], 'new');
+  }
   for (const b of document.querySelectorAll('header button'))
     b.setAttribute('aria-pressed', b.dataset.v === it.id || b.dataset.v === state.vp);
   location.hash = it.id + '/' + state.vp;
